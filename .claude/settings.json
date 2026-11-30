@@ -1,0 +1,19 @@
+{
+  "enabledPlugins": {
+    "deviceroy@doodleshoe": true,
+    "ui-surgeon@doodleshoe": true,
+    "key-components@doodleshoe": true,
+    "test-mite@doodleshoe": true,
+    "app-store@doodleshoe": true,
+    "noob-inc@doodleshoe": true,
+    "last-push@doodleshoe": true
+  },
+  "extraKnownMarketplaces": {
+    "doodleshoe": {
+      "source": {
+        "source": "github",
+        "repo": "Schubaru/skills"
+      }
+    }
+  }
+}
