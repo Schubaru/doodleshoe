@@ -45,6 +45,12 @@ body {
   overflow-x: hidden;
 }
 
+/* the Unscary case study reads on plain paper: the red margin line stays, the blue rules go */
+body.unruled {
+  background-image:
+    linear-gradient(to right, transparent calc(var(--margin-x) - 1px), var(--margin-red) calc(var(--margin-x) - 1px), var(--margin-red) calc(var(--margin-x) + 1px), transparent calc(var(--margin-x) + 1px));
+}
+
 ::selection { background: var(--ink-faint); color: var(--ink); }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -514,9 +520,8 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
 .btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .play-btn { margin-top: 10px; background: var(--ink); color: var(--paper); }
-/* a study with its own page links to it from the header row, under the stamp: the panel's height
-   budget is spent to the pixel, and the header's right side is the one place with room to spare */
-.study-more { position: absolute; right: 0; top: 46px; margin-top: 0; white-space: nowrap; }
+/* a study with its own page links to it from the footer, beside the live-site pills */
+.study-more { margin-top: 0; white-space: nowrap; }
 
 /* ————— sticky beat choreography (enhanced only) ————— */
 .enhanced .study { height: 340vh; }
@@ -1043,7 +1048,6 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
   /* the stack becomes a column of one line + a row of pills, so let the pills lead */
   .study-built { gap: 12px; }
   .stamp { position: static; display: inline-block; margin-top: 10px; }
-  .study-more { position: static; margin: 10px 0 0 12px; }
   .skill { grid-template-columns: 1fr; }
   .hero { padding-top: calc(var(--rule-h) * 2); }
   /* no right gutter at this width — he would sit on the content */
@@ -1192,9 +1196,6 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
   box-shadow: 6px 6px 0 var(--ink);
   background: var(--paper);
 }
-.cs-phones img:nth-child(1) { rotate: -2deg; }
-.cs-phones img:nth-child(2) { rotate: 1.2deg; translate: 0 18px; }
-.cs-phones img:nth-child(3) { rotate: -0.8deg; }
 
 .cs-sec { margin-top: calc(var(--rule-h) * 3); }
 .cs-sec h2 {
@@ -1293,8 +1294,6 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
   margin-top: calc(var(--rule-h) * 1.5);
   max-width: 1000px;
 }
-.ba-before img { rotate: -0.8deg; }
-.ba-after img { rotate: 1.4deg; }
 .ba figcaption b {
   display: inline-block; margin-right: 8px;
   color: var(--ink); text-transform: uppercase; letter-spacing: 0.09em;
@@ -1388,7 +1387,6 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
   .levels li:first-child { margin-top: 0; }
   .ba { grid-template-columns: 1fr; }
   .ba-after { max-width: 260px; }
-  .cs-phones img:nth-child(2) { translate: 0 10px; }
 }
 @media (max-width: 480px) {
   .weights-bar { flex-direction: column; }
