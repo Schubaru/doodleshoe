@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unscary.ai case study: Alex Schumacher, Design Engineer</title>
+<meta name="description" content="How Alex Schumacher designed and built Unscary.ai (B43): an adoption score people trust, exercises that go copy → modify → create, lessons built for adults, and a Skill Builder that grades itself.">
+<meta property="og:title" content="Unscary.ai: a case study">
+<meta property="og:description" content="How Alex Schumacher designed and built Unscary.ai (B43), an app that teaches whole teams to actually use AI.">
+<meta property="og:url" content="https://nooblabs.vercel.app/case-studies/unscary/">
+<meta property="og:image" content="https://nooblabs.vercel.app/assets/b43-og.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%2724%202%2034%2034%27%3E%3Cpath%20d=%27M40%206%20Q31%203%2030%2012%20Q34%2010%2038%2011%20M30%2016%20Q40%2010%2052%2016%20Q54%2026%2052%2033%20L30%2033%20Q28%2025%2030%2016%20Z%20M33%2025%20Q41%2026%2049%2025%27%20fill=%27none%27%20stroke=%27%23151b24%27%20stroke-width=%273.2%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#study">Skip to the case study</a>
+
+<header class="topnav">
+  <a class="wordmark" href="/"><svg class="knight doodle draw" viewBox="4 1 72 88" aria-hidden="true">
+      <path pathLength="1" d="M40 6 Q31 3 30 12 Q34 10 38 11"/>
+      <path pathLength="1" d="M30 16 Q40 10 52 16 Q54 26 52 33 L30 33 Q28 25 30 16 Z"/>
+      <path pathLength="1" d="M33 25 Q41 26 49 25"/>
+      <path pathLength="1" d="M32 35 Q28 50 30 62 Q41 66 52 62 Q54 50 50 35"/>
+      <path pathLength="1" d="M31 50 Q41 52 51 50"/>
+      <path pathLength="1" d="M36 64 Q35 74 34 80 M47 64 Q48 74 49 80"/>
+      <path pathLength="1" d="M34 80 Q28 86 38 85 M49 80 Q55 86 45 85"/>
+      <path pathLength="1" d="M30 40 Q22 42 19 48"/>
+      <path pathLength="1" d="M8 44 Q16 40 24 44 Q25 55 16 62 Q7 55 8 44 Z"/>
+      <path pathLength="1" d="M52 38 Q60 34 63 27"/>
+      <path pathLength="1" d="M63 27 Q66 17 69 8 M60 16 Q66 14 72 13"/>
+    </svg><span>N00B&nbsp;Labs&trade;</span></a>
+  <button class="menu-btn" type="button" popovertarget="site-menu" aria-label="Menu"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 6.6 Q11 5.2 21 6.3"/><path pathLength="1" d="M3.4 12.2 Q12 11.4 20.6 12.4"/><path pathLength="1" d="M3 17.6 Q10 18.4 21 17.3"/></svg></button>
+  <nav id="site-menu" aria-label="Site" popover>
+    <button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 5.4 Q12 12.3 19 18.6"/><path pathLength="1" d="M18.6 5 Q12.4 11.4 5.2 19"/></svg></button>
+    <a href="/#skills">Skills</a>
+    <a href="/case-studies/" aria-current="page">Case studies</a>
+    <a href="/games/">Games</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+
+<main class="cs" id="study">
+
+  <header class="cs-head">
+    <a class="cs-back" href="/case-studies/#b43">← All case studies</a>
+    <h1>Unscary.ai</h1>
+    <p class="lede">Teaching whole teams to actually use&nbsp;AI.</p>
+    <dl class="cs-facts">
+      <div><dt>Role</dt><dd>Founding product designer. I designed the screens, then built them.</dd></div>
+      <div><dt>Team</dt><dd>Bryce Murray (founder), a PM, two designers, a learning-design advisor</dd></div>
+      <div><dt>When</dt><dd>April–July 2026</dd></div>
+      <div><dt>Ships as</dt><dd>B43 on the web, Unscary on iPhone. Same app, two platforms.</dd></div>
+    </dl>
+  </header>
+
+  <figure class="cs-phones">
+    <img src="/assets/b43-hub.webp" alt="The Learn tab: a week strip set to three lessons a week, and the next lesson waiting behind a Start button" width="644" height="1400">
+    <img src="/assets/b43-rep.png" alt="A lesson in progress, 'Same tool, two answers': a vague chat and a specific one side by side, then three choices for why the second fit better" width="644" height="1400">
+    <img src="/assets/b43-progress.png" alt="The Progress tab: points, a level bar, and four stages shown as bands (Recognize strong, Try developing, Standardize early, Automate developing)" width="644" height="1400">
+  </figure>
+
+  <section class="cs-sec" aria-labelledby="problem">
+    <h2 id="problem">The problem wasn't knowledge</h2>
+    <p>Bryce had spent years teaching teams to use AI in person. The training landed. A few weeks later, most people were back to doing things the old way. B43 exists to stop that slide.</p>
+    <p>We assumed people didn't know enough: what a prompt is, what a skill is, when to use which. Office hours said otherwise. They knew enough. What they lacked was the nerve to try it on their own work, because the first attempt is always slower than the old way. So every call below answers one question: <strong>does this make the first try less scary?</strong></p>
+  </section>
+
+  <section class="cs-sec cs-wide" aria-labelledby="map">
+    <h2 id="map">How the decisions stacked up</h2>
+    <p>Six problems, in the order we hit them. Each one names what I tried or was tempted by, why it went, and what shipped.</p>
+    <ol class="flow">
+      <li class="flow-step">
+        <p class="flow-q">Training fades within weeks</p>
+        <p class="flow-cut"><s>Record the training as videos</s><span>Watching someone else use a tool teaches nothing.</span></p>
+        <p class="flow-kept">Short lessons you do in your own AI tool</p>
+      </li>
+      <li class="flow-step">
+        <p class="flow-q">Nobody knows where they stand</p>
+        <p class="flow-cut"><s>A wall of stats: AI score, prompts made, skills made</s><span>It counts activity, and activity is easy to fake.</span></p>
+        <p class="flow-kept">One adoption score across four stages</p>
+      </li>
+      <li class="flow-step">
+        <p class="flow-q">Four stage scores didn't add up to the total</p>
+        <p class="flow-cut"><s>A number for every stage</s><span>People averaged them, got a different answer, and trusted none of it.</span></p>
+        <p class="flow-kept">Bands and plain labels, one number on top</p>
+      </li>
+      <li class="flow-step">
+        <p class="flow-q">One exercise tried to teach everything</p>
+        <p class="flow-cut"><s>Copy, change and write a prompt in one sitting</s><span>Too much at once; finishing became the hard part.</span></p>
+        <p class="flow-kept">Three levels: copy, then modify, then create</p>
+      </li>
+      <li class="flow-step">
+        <p class="flow-q">Quizzes made adults feel tested</p>
+        <p class="flow-cut"><s>Multiple choice, right or wrong</s><span>Adults want their experience recognised, not graded.</span></p>
+        <p class="flow-kept">Questions with no wrong answer, and a choice of three</p>
+      </li>
+      <li class="flow-step">
+        <p class="flow-q">A daily streak punishes one busy day</p>
+        <p class="flow-cut"><s>Don't break the chain</s><span>A broken chain is a reason to quit.</span></p>
+        <p class="flow-kept">Three lessons a week, counted up, never down</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="score">
+    <h2 id="score">A score people believe</h2>
+    <p>The first dashboard I drew was a stats wall. It looked busy and meant little. Bryce and I replaced it with one adoption score, from a short survey every 15 to 30 days, built on his four-stage ladder: <strong>Recognize, Try, Standardize, Automate.</strong></p>
+    <p>It isn't an average. Standardize carries double weight, because a repeatable way of working is the step most teams never take. And it gets harder to raise the higher it goes, like a fitness strain score, so a good month means something.</p>
+    <figure class="weights" aria-label="How the adoption score is weighted: Recognize 20%, Try 20%, Standardize 40%, Automate 20%">
+      <div class="weights-bar">
+        <span style="--w:20">Recognize<b>20%</b></span>
+        <span style="--w:20">Try<b>20%</b></span>
+        <span class="heavy" style="--w:40">Standardize<b>40%</b></span>
+        <span style="--w:20">Automate<b>20%</b></span>
+      </div>
+      <figcaption>Weighting of the adoption score. The heavy stage is the one teams skip.</figcaption>
+    </figure>
+    <p>The first report also showed a number for each stage. Testers added them up, got something other than the total, and stopped trusting all of it. So the stages lost their numbers and became bands, each with a plain label and one next step. People were also taking the survey blind, so now a short walkthrough of the four stages plays before “See my results”, with the report blurred behind it.</p>
+    <div class="ba">
+      <figure class="ba-before">
+        <img src="/assets/b43-before-stats.png" alt="Before: a desktop dashboard leading with four stat tiles (AI Score 72, Prompts made 12, Skills made 12, Skills shared 12), a streak and placeholder cards" width="1440" height="1024" loading="lazy">
+        <figcaption><b>Before</b> Figma, April. Four counters, no story.</figcaption>
+      </figure>
+      <figure class="ba-after">
+        <img src="/assets/b43-progress.png" alt="After: the Progress tab. Points and a level up top, then the four stages as bands with labels like Strong, Developing and Early" width="644" height="1400" loading="lazy">
+        <figcaption><b>After</b> Shipped. One score, four bands, a frontier.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="ladder">
+    <h2 id="ladder">Copy, then modify, then create</h2>
+    <p>Bryce's live sessions worked because people practised on their own work. The exercises had to do that without him in the room, so I split each one into three levels.</p>
+    <ol class="levels">
+      <li><b>Copy</b><span>Take a prompt that works, paste it into your own AI tool, done. Ninety seconds counts.</span></li>
+      <li><b>Modify</b><span>Change it for your job.</span></li>
+      <li><b>Create</b><span>Write your own. It saves straight into your Build library.</span></li>
+    </ol>
+    <p>Before an exercise we ask how long the task takes today; after it, how much time they expect to save. That's the user saying, in their own words, why the change is worth it. It's also data usage counts can't give us.</p>
+    <p>The same ladder runs through every tool, like learning Spanish before German. Chat comes first. Instructions and skills unlock together, because Copilot and Gemini have instructions but no skills and nobody should be blocked by their company's tool. A skill gets split into its five parts, and each part gets its own modify and create.</p>
+    <figure class="unlock">
+      <ol class="unlock-path">
+        <li>Foundations</li>
+        <li>Chat</li>
+        <li class="pair"><span>Instructions</span><span>Skills</span></li>
+        <li class="pair"><span>Plans</span><span>Connectors</span></li>
+        <li>Plugins</li>
+      </ol>
+      <figcaption>What unlocks what. Paired stages open at the same time; each one runs copy → modify → create.</figcaption>
+    </figure>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="adults">
+    <h2 id="adults">Lessons built for adults</h2>
+    <p>My first exercise was a daily quiz with a streak. Our learning-design advisor took it apart in one call: right-or-wrong answers make adults feel tested, and testing feels unsafe. Quizzes became open questions (“which would you actually use, and why?”). People pick one exercise from three. The streak became three lessons a week.</p>
+    <p>He also gave us the rule every lesson now follows: <strong>show the pattern, then explain, then give step one.</strong> Give the instructions first and people forget them before they act.</p>
+    <p>Then the small calls at the end of a lesson. The finish screen shows only the stages where you earned points, so the first thing you think isn't “why didn't I score there?” The next lesson's card sits right on that screen, so finishing one lesson starts the next instead of sending you home.</p>
+    <div class="ba">
+      <figure class="ba-before">
+        <img src="/assets/b43-before-dash.png" alt="Before: a desktop wireframe with a score ring, then equal boxes for Daily lesson, Progress, two tools and three library items" width="1440" height="1024" loading="lazy">
+        <figcaption><b>Before</b> Figma, April. Eight boxes, all the same size.</figcaption>
+      </figure>
+      <figure class="ba-after">
+        <img src="/assets/b43-hub.webp" alt="After: the Learn tab on iPhone. A three-lessons-a-week strip and one next lesson with a Start button" width="644" height="1400" loading="lazy">
+        <figcaption><b>After</b> Shipped. One thing to do next.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="builder">
+    <h2 id="builder">A Skill Builder that grades itself</h2>
+    <p>The Skill Builder turns a conversation into a skill a whole team can run. It took three rebuilds.</p>
+    <ol class="rebuilds">
+      <li><b>Open chat box</b><span>Fast to build. The skill drifted with every reply.</span></li>
+      <li><b>Guided steps</b><span>Set questions build the skill's five parts in order. A rubric scores it from −5 to +5 on six criteria, and one button fixes the critical issues. Before export, a short check makes sure you know what you're shipping; riskier workflows get more questions.</span></li>
+      <li><b>Tested on every deploy</b><span>Live-LLM tests score the builder's output each time it ships. If it gets dumber, the build says so.</span></li>
+    </ol>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="next">
+    <h2 id="next">What I'd push next</h2>
+    <p>Teams still tail off after the first month, and no screen fixes that alone. The two ideas I'd test first: a five-second check-in on login (“how confident do you feel today?”) that sets how long the lesson is, and an ending to every lesson that sends you into your real tool and asks for proof you went.</p>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="demo">
+    <h2 id="demo">See it run</h2>
+    <figure class="shot cs-reel">
+      <video class="demo" muted loop playsinline preload="none" width="780" height="1584"
+             poster="/assets/unscary-demo-poster.jpg"
+             aria-label="Unscary on an iPhone: from the Learn tab into a lesson on how a model learns by guessing, through its exercises to the finish screen (175 points, next lesson ready), then back to Learn and on to the Progress tab">
+        <source src="/assets/unscary-demo.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </section>
+
+  <footer class="study-built cs-built">
+    <span class="built-stack">Figma · React · TypeScript · Supabase · Playwright · Cursor · Claude&nbsp;Code</span>
+    <span class="study-links">
+      <a class="site-link" href="https://www.b43.ai/">b43.ai&nbsp;→</a>
+      <a class="site-link" href="https://www.unscary.ai/">unscary.ai&nbsp;→</a>
+    </span>
+  </footer>
+
+</main>
+
+<footer class="colophon">
+  <p>Hand-drawn SVG · vanilla HTML/CSS/JS · no framework · no build step. The paper is one CSS gradient. The knight is on loan from Wordsword. Site built in Claude&nbsp;Code.</p>
+  <p>© 2026 Alex Schumacher</p>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>
