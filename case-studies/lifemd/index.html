@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LifeMD case study: Alex Schumacher, Design Engineer</title>
-<meta name="description" content="How Alex Schumacher stopped handing LifeMD Figma files and started handing them working software: the AT&amp;T co-branded launch designed in code, a prototype that knows which phone it's on, and a native iOS app built from the same source.">
+<meta name="description" content="How Alex Schumacher conceived and built LifeMD's Health Score, steered Claude Code from Figma to working software, and rebuilt the app as native SwiftUI.">
 <meta property="og:title" content="LifeMD: a case study">
-<meta property="og:description" content="Five years of designing LifeMD in Figma, then eight weeks with no Figma at all. Designed in code with Claude Code, then rebuilt as a native iPhone app.">
+<meta property="og:description" content="A Health Score that turns Apple Health data into a reason to get care, designed and built in Claude Code, then rebuilt for iPhone.">
 <meta property="og:url" content="https://nooblabs.vercel.app/case-studies/lifemd/">
-<meta property="og:image" content="https://nooblabs.vercel.app/assets/lifemd-home.jpg">
+<meta property="og:image" content="https://nooblabs.vercel.app/assets/lifemd-hs-home.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%2724%202%2034%2034%27%3E%3Cpath%20d=%27M40%206%20Q31%203%2030%2012%20Q34%2010%2038%2011%20M30%2016%20Q40%2010%2052%2016%20Q54%2026%2052%2033%20L30%2033%20Q28%2025%2030%2016%20Z%20M33%2025%20Q41%2026%2049%2025%27%20fill=%27none%27%20stroke=%27%23151b24%27%20stroke-width=%273.2%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,9 +48,9 @@
   <header class="cs-head">
     <a class="cs-back" href="/case-studies/#lifemd">← All case studies</a>
     <h1>LifeMD</h1>
-    <p class="lede">Five years of Figma files. Then eight weeks with no&nbsp;Figma.</p>
+    <p class="lede">A Health Score that turns Apple Health data into a reason to get&nbsp;care.</p>
     <dl class="cs-facts">
-      <div><dt>Role</dt><dd>Product designer at Upstory. I designed in code, then rebuilt it native.</dd></div>
+      <div><dt>Role</dt><dd>Product designer at Upstory. I conceived and built the Health Score, and took the app from Figma to code to iPhone.</dd></div>
       <div><dt>Team</dt><dd>Rick Russie (Upstory's president), two Upstory designers, LifeMD's product, clinical and engineering teams</dd></div>
       <div><dt>When</dt><dd>July–November 2026. On LifeMD since 2021.</dd></div>
       <div><dt>Ships as</dt><dd>A working prototype LifeMD's developers build from, and a native iPhone app on TestFlight</dd></div>
@@ -58,87 +58,118 @@
   </header>
 
   <figure class="cs-phones">
-    <img src="/assets/lifemd-home.jpg" alt="The native iPhone app's Home tab: 'Hey, Andrea. Everything's on track', an upcoming video visit with Join and Add to calendar, a shipment progress bar and a refill button, over a Liquid Glass tab bar" width="644" height="1400">
-    <img src="/assets/lifemd-score.jpg" alt="The Health Score: a four-part wheel for weight, sleep, mental and cardio around a score of 81, Good, with each part listed below it" width="644" height="1400">
-    <img src="/assets/lifemd-call.jpg" alt="A video visit in progress: the provider full screen, the patient in a small picture-in-picture, and mute, camera, more and end-call controls on a glass bar" width="644" height="1400">
+    <img src="/assets/lifemd-hs-home.jpg" alt="The iPhone app's Home tab with the Health Score card: 81, Good, and the line 'An earlier night would lift Sleep the most', above care tailored to the member" width="644" height="1400">
+    <img src="/assets/lifemd-score.jpg" alt="The Health Score page: a four-part wheel for weight, sleep, mental and cardio around a score of 81, Good, with each part listed below it" width="644" height="1400">
+    <img src="/assets/lifemd-hs-sleep.jpg" alt="The Sleep part of the Health Score selected on the wheel: 72, Fair, with Today, Week, Month and YTD views and a week of sleep bars averaging 7 hours 2 minutes" width="644" height="1400">
   </figure>
 
   <section class="cs-sec" aria-labelledby="before">
-    <h2 id="before">Five years of handing off pictures</h2>
-    <p>I joined Upstory in 2021 and have worked on LifeMD ever since. In that time I've designed their patient portal, the provider platform, weight-management onboarding, insurance, partner sign-up flows and the design system they all share. All of it in Figma, and all of it handed to LifeMD's developers as frames and tickets, to be built again in code.</p>
-    <p>That handoff is where designs go soft. The edge case that only shows up on the third screen, the spacing nobody measured, the error state that never got drawn. The developers made those calls, and the product and the file slowly drifted apart.</p>
+    <h2 id="before">Five years of Figma, then none</h2>
+    <p>I joined Upstory in 2021 and have designed LifeMD ever since: the patient portal, the provider platform, weight-management onboarding, insurance, partner sign-up and the design system under all of it. Every piece went to their developers as Figma frames and tickets, to be built again in code, and every rebuild drifted a little from the file.</p>
+    <p>In July 2026, LifeMD signed a co-branded launch with AT&amp;T and gave us about eight weeks. We skipped Figma and designed in code with Claude Code. By September the prototype was the whole patient app, and LifeMD asked what it should become next.</p>
   </section>
 
-  <section class="cs-sec cs-wide" aria-labelledby="map">
-    <h2 id="map">How the decisions stacked up</h2>
-    <p>In July, LifeMD signed a co-branded deal with AT&amp;T: AT&amp;T customers would get LifeMD through their phone plan, with its own sign-up, intake and member portal. We had about eight weeks. Six problems, in the order we hit them:</p>
+  <section class="cs-sec" aria-labelledby="question">
+    <h2 id="question">The question nobody had answered</h2>
+    <p>Wearables were near the top of LifeMD's wish list. In a September call, Rick put the problem plainly: what's the point of showing someone their Apple Watch data when they already have Apple Health? I took the question.</p>
+    <p>My answer was that Apple Health gives you facts and stops there. A telehealth company can do something about them. A rough week of sleep isn't a chart, it's a reason to talk to a provider. So the brief I wrote the next day asked for a score that <strong>connects health data to a solution, not merely a score</strong>, and leads straight to treatment instead of sitting there as a dashboard.</p>
+    <p>The research behind it: Fitbit's sleep-first screens on Mobbin, our earlier retention review of biomarker scores in other health apps, and one line from a LifeMD executive that set the business case. The site converts; the app has to retain. Their app had almost no daily use.</p>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="model">
+    <h2 id="model">One score, four honest parts</h2>
+    <p>Four parts, each from the place it actually lives. The overall is the plain average of whatever you've shared. Weighting is a clinical call, so I left it to LifeMD's clinicians and built the model to take their weights later without a redesign.</p>
+    <figure class="weights" aria-label="The four parts of the Health Score and where each comes from: Sleep from Apple Health, Cardio from Apple Health, Mental from a short check-in, Weight from a scale">
+      <div class="weights-bar">
+        <span style="--w:25">Sleep<b>Apple Health</b></span>
+        <span style="--w:25">Cardio<b>Apple Health</b></span>
+        <span style="--w:25">Mental<b>Check-in</b></span>
+        <span style="--w:25">Weight<b>Your scale</b></span>
+      </div>
+      <figcaption>Equal parts until clinicians set the weights. One part alone is already a score.</figcaption>
+    </figure>
+    <p>Then the rules a health number has to keep. <strong>No colour ramp:</strong> a score that turns amber is the app grading you, so colour names the part, never the severity. Good, Fair and Needs attention are positions on a scale, not verdicts. Mental is screening questions, says so first, and always shows the crisis line. And the lowest part opens care for it: an earlier night would lift Sleep the most, and here's who can help.</p>
+  </section>
+
+  <section class="cs-sec cs-wide" aria-labelledby="states">
+    <h2 id="states">Every state it can be in</h2>
+    <p>A filled-in wheel is the rare case. Most members show up with nothing connected, a watch but no scale, or access they half-granted months ago. I mapped nine incomplete states and had my test skill walk every one of them.</p>
+    <figure class="cs-phones tri five">
+      <figure>
+        <img src="/assets/lifemd-hs-empty.jpg" alt="A new member's home: an empty Health Score wheel with 'Connect to score' in the middle and a Connect Apple Health button" width="644" height="1400" loading="lazy">
+        <figcaption><b>Nothing yet</b> An empty wheel that asks.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/lifemd-hs-intro.jpg" alt="Setup step one: 'One score, from four parts of your health', listing Sleep and Cardio from Apple Health, Mental from a two-minute check-in, Weight from your scale" width="644" height="1400" loading="lazy">
+        <figcaption><b>Setup</b> Every step skippable.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/lifemd-hs-access.jpg" alt="The Apple Health access sheet: LifeMD asks to read sleep, heart rate, cardio fitness, steps, active energy and workouts, each with its own switch" width="644" height="1400" loading="lazy">
+        <figcaption><b>Permission</b> The switches decide the parts.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/lifemd-hs-partial.jpg" alt="A partial score: 72, Fair, 1 of 4 parts, with the empty wedges pale and a card saying what's still to add and an Add your weight button" width="644" height="1400" loading="lazy">
+        <figcaption><b>One of four</b> Still a score. It recounts.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/lifemd-hs-stale.jpg" alt="A stale score: 81, Good, synced 12 days ago, with each part showing its own last sync" width="644" height="1400" loading="lazy">
+        <figcaption><b>Stale</b> Counted, with its age shown.</figcaption>
+      </figure>
+    </figure>
+    <p>An empty wedge says what it needs in words (“Add your weight”, “Allow in the Health app”), never in colour alone. Revoked access looks like a stale sync, because to the member that's what it is. Skip everything and you land on “Nothing added yet”, never a zero.</p>
+  </section>
+
+  <section class="cs-sec cs-wide" aria-labelledby="steer">
+    <h2 id="steer">Steering, not prompting</h2>
+    <p>Claude wrote most of the code. The calls were mine, and the work was knowing when its sensible default was the wrong one. Six of those moments, from the sessions themselves:</p>
     <ol class="flow">
       <li class="flow-step">
-        <p class="flow-q">Eight weeks for a co-branded launch</p>
-        <p class="flow-cut"><s>Design it in Figma, then hand it off</s><span>Two copies of every screen, and the second one drifts.</span></p>
-        <p class="flow-kept">Design in the code. Figma frames become source material.</p>
+        <p class="flow-q">September: the partial score</p>
+        <p class="flow-cut"><s>Show no overall until all four parts are in</s><span>Claude's recommendation. Most members would never see a score.</span></p>
+        <p class="flow-kept">One part is a score, and it recounts as parts land</p>
       </li>
       <li class="flow-step">
-        <p class="flow-q">Feedback lived on screenshots</p>
-        <p class="flow-cut"><s>Comments on static frames</s><span>Nobody can test a flow by commenting on a picture of it.</span></p>
-        <p class="flow-kept">A review board of live pages, with comments and feature flags</p>
+        <p class="flow-q">September: the score's panels</p>
+        <p class="flow-cut"><s>A disclaimer under every panel, plus a toggle row</s><span>The page already says it once, where the scoring is explained.</span></p>
+        <p class="flow-kept">Say it once, in “How it's scored”, and cut the rest</p>
       </li>
       <li class="flow-step">
-        <p class="flow-q">Every condition had its own intake</p>
-        <p class="flow-cut"><s>A separate form per condition, plus a chat version</s><span>Two ways in, two sets of answers, no way to switch.</span></p>
-        <p class="flow-kept">One walk. The chat picks up where the form stopped.</p>
+        <p class="flow-q">July: the AT&amp;T sign-up</p>
+        <p class="flow-cut"><s>Exit through an old screen that already existed</s><span>Another team's deprecated design. Nobody had approved it.</span></p>
+        <p class="flow-kept">One exit, and a list of which screens are live</p>
       </li>
       <li class="flow-step">
-        <p class="flow-q">The app buried account and insurance</p>
-        <p class="flow-cut"><s>Polish the existing navigation</s><span>The structure was the problem, not the styling.</span></p>
-        <p class="flow-kept">Get a prescription, book a visit, treatments: one flow, three doors</p>
+        <p class="flow-q">September: the platform audits</p>
+        <p class="flow-cut"><s>Fix things while auditing them</s><span>An audit that edits can't be trusted as an audit.</span></p>
+        <p class="flow-kept">Read-only, and the same report every run</p>
       </li>
       <li class="flow-step">
-        <p class="flow-q">The prototype looked like neither phone</p>
-        <p class="flow-cut"><s>One web look for every device</s><span>It felt native to nobody.</span></p>
-        <p class="flow-kept">An audit of 18 screens against iOS and Android, and one switch between them</p>
+        <p class="flow-q">October: the iPhone port</p>
+        <p class="flow-cut"><s>Improve the design on the way to native</s><span>A port that redesigns can't be checked against anything.</span></p>
+        <p class="flow-kept">Recreate it exactly, then prove it with side-by-side shots</p>
       </li>
       <li class="flow-step">
-        <p class="flow-q">A web prototype isn't an app</p>
-        <p class="flow-cut"><s>Wrap the web app in a native shell</s><span>It would carry web habits onto the phone.</span></p>
-        <p class="flow-kept">Native SwiftUI, built from the prototype's own source</p>
+        <p class="flow-q">October: the branch</p>
+        <p class="flow-cut"><s>Push the iOS fixes straight to main</s><span>Main was the web app other people were shipping from.</span></p>
+        <p class="flow-kept">Main is read-only for iOS work, written into its rules</p>
       </li>
     </ol>
+    <p>The standing rule under all of it: when there's a fork, Claude asks me as a set of choices, and the choice goes into a numbered decision log in the repo. By November the log held 554 decisions, about 200 of them mine, and every new session read it before touching code.</p>
   </section>
 
   <section class="cs-sec" aria-labelledby="code">
-    <h2 id="code">From frames to working software</h2>
-    <p>I took the AT&amp;T medical intake first, built straight in Claude Code on my own branch, restyled from LifeMD's live questions. Then Rick handed me the restructure of the existing app, because I knew better than anyone what was already in it.</p>
-    <p>The Figma source looked like the strip below: one row of frames per condition, a dozen deep, each question drawn by hand. In code those rows became data. Rick owned the branching; I built the walk, loaded LifeMD's clinical documentation into the repo, and merged the form and chat versions so one could hand off to the other mid-intake. The clinical hard stops live in tests that fail if one moves.</p>
+    <h2 id="code">From Figma frames to code</h2>
+    <p>The AT&amp;T intake was the first thing I built in code, restyled from LifeMD's live questions. The Figma source looked like the strip below: one row of frames per condition, a dozen deep. In code those rows became data, the form and the chat versions merged so one could hand off to the other, and the clinical hard stops became tests.</p>
     <figure class="strip">
       <img src="/assets/lifemd-figma-intake.jpg" alt="Before: a long row of Figma phone frames for one urgent-care intake, one question per frame: when did symptoms start, condition details in four states, past treatments, other symptoms, medical workup, check your answers" width="2890" height="470" loading="lazy">
       <figcaption><b>Before</b> Figma. One condition's intake, frame by frame. LifeMD had dozens of these.</figcaption>
     </figure>
-    <p>The tell that it worked came in August, when the AT&amp;T flow was presented to LifeMD's leadership. Nobody commented on the design. Their CEO asked how we'd known about all those edge cases. Working software won't let you skip the third screen, so we'd hit every one of them before anyone else could.</p>
-  </section>
-
-  <section class="cs-sec" aria-labelledby="loop">
-    <h2 id="loop">How I worked</h2>
-    <p>About 300 Claude Code sessions, July to November, and nearly every one ran the same loop. A screenshot and a design command in, Claude's questions back, my answers as a numbered list, then the build checked in a real browser before anything got pushed.</p>
-    <figure class="unlock">
-      <ol class="unlock-path">
-        <li>Screenshot + <code>/impeccable</code></li>
-        <li>Claude asks, I answer</li>
-        <li>Build, check in the browser</li>
-        <li>Log the decision</li>
-        <li>Push the branch, record a Loom</li>
-        <li>Rick reviews, merges</li>
-      </ol>
-      <figcaption>One loop, about 300 times. The step most teams skip is the fourth.</figcaption>
-    </figure>
-    <p>The fourth step is the one that mattered. Every call went into a numbered decision log in the repo: what we chose, who chose it, and what it replaced. By November it held 554 decisions, and about 200 of them name me. When a new Claude session picked up the work, it read the log first, so last month's reasoning showed up in this month's code instead of being argued again.</p>
-    <p>I also wrote the skills the loop runs on. A LifeMD design skill built from their brand brief, a Don Norman audit that walks a flow as the patient would, and a platform audit that grades every screen against iOS and Android.</p>
+    <p>Claude kept dropping the arrows between frames, so a flow came back as loose screens. I wrote a skill that reads the connectors first, confirms the flow map with me, then builds it clickable end to end. When the AT&amp;T flow reached LifeMD's leadership, nobody commented on the design. Their CEO asked how we'd known about all the edge cases. Working software doesn't let you skip the third screen.</p>
   </section>
 
   <section class="cs-sec" aria-labelledby="phones">
-    <h2 id="phones">Two phones, one prototype</h2>
-    <p>By September the prototype was a full app in the browser: home, care, shop, treatments, messages, a Health Score from Apple Health, video visits with a place in line. And it looked like no phone in particular.</p>
-    <p>So I ran my platform audit, <a href="/#deviceroy">/deviceroy</a>, on the 18 core screens, once for iPhone and once for Android. Each finding came with a before-and-after prototype instead of a paragraph. Rick took nearly all of them. The prototype grew a switch: one URL, three looks.</p>
+    <h2 id="phones">One prototype, three phones</h2>
+    <p>The prototype looked like no phone in particular. I built <a href="/#deviceroy">/deviceroy</a> and ran it on the 18 core screens, once against iOS&nbsp;27 and once against Android&nbsp;17. Every finding came with a before-and-after prototype. Rick took nearly all of them, and the prototype grew a switch: one URL, three looks.</p>
     <figure class="cs-phones tri">
       <figure>
         <img src="/assets/lifemd-acct-iphone.jpg" alt="The Account screen in the prototype's iPhone look: a round back button, a centred 'My Account' title, and Title Case rows" width="644" height="1400" loading="lazy">
@@ -153,27 +184,40 @@
         <figcaption><b>Native SwiftUI</b> The iPhone look, for real.</figcaption>
       </figure>
     </figure>
-  </section>
-
-  <section class="cs-sec" aria-labelledby="native">
-    <h2 id="native">Then a real iPhone app</h2>
-    <p>LifeMD's app was cross-platform, and they wanted to go native, iOS first. In October Rick asked whether I could get the redesign onto his phone. I chose a full SwiftUI rebuild over wrapping the web app, planned it with Claude, and ran it as six phases in parallel sessions. It took about a week.</p>
-    <p>The risk with a second codebase is the same one Figma had: two copies that drift. So the iOS app got three rules before it got a screen.</p>
+    <p>Then LifeMD wanted native, iOS first. I chose a full SwiftUI rebuild over wrapping the web app and ran it as six phases in parallel sessions. It took about a week. A second codebase drifts the same way Figma did, so it got three rules before it got a screen.</p>
     <ol class="levels plain">
       <li><b>Nothing typed twice</b><span>Every colour, size, question and line of copy is exported from the web prototype. A hex code in Swift fails the tests.</span></li>
-      <li><b>Logic ported, then pinned</b><span>The intake's order, its stops and the Health Score replay against the web's answers, plus 600 random walks.</span></li>
+      <li><b>Logic ported, then pinned</b><span>The intake and the Health Score replay against the web's own answers, plus 600 random walks.</span></li>
       <li><b>Same screens, side by side</b><span>160 screens shot on web and in the simulator, read in pairs by six reviewer agents.</span></li>
     </ol>
-    <p>It went to LifeMD on TestFlight at the end of October. Rick handed it to their new head of UX as the source of truth for the native app their developers are now building.</p>
+    <p>The Health Score went native with real HealthKit: Apple's own sheet the first time, and the member's switches decide which parts count, never what they read.</p>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="kit">
+    <h2 id="kit">The kit I built to do it</h2>
+    <p>Most of the steering lived in skills, so I didn't have to repeat it every session.</p>
+    <dl class="kit">
+      <div><dt><span>/</span>lifemd-design</dt><dd>LifeMD's design brief and intake documents, turned into rules every screen passes through.</dd></div>
+      <div><dt><span>/</span>norm-dog</dt><dd>Walks a flow as the patient would, Don Norman style. Ran on the intakes, AT&amp;T sign-up and insurance.</dd></div>
+      <div><dt><span>/</span>figma-flow-to-code</dt><dd>Reads the arrows between Figma frames before it builds a single screen.</dd></div>
+      <div><dt><a href="/#test-mite"><span>/</span>test-mite</a></dt><dd>Route and state tests. It walked the Health Score's nine incomplete states.</dd></div>
+      <div><dt><a href="/#deviceroy"><span>/</span>deviceroy</a></dt><dd>iOS and Android audits, read-only, written for people who don't read specs.</dd></div>
+      <div><dt><span>/</span>gauntlet-loop</dt><dd>Critic agents comparing web and simulator shots until the iPhone app matched.</dd></div>
+    </dl>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="landed">
+    <h2 id="landed">Where it landed</h2>
+    <p>Rick had the website's home redesigned to match the Health Score. LifeMD's leadership called it an engagement and discovery tool: a reason to open the app, and a way into care people didn't know to ask for. In late September they put it in the next phase, mobile-first, with their clinicians to set the weights, which is the one thing the model was built to wait for. The native app went to LifeMD on TestFlight at the end of October as the source of truth for the app their developers are now building.</p>
   </section>
 
   <section class="cs-sec" aria-labelledby="next">
     <h2 id="next">What I'd push next</h2>
-    <p>Android, from the same exported source, so a third copy can't drift either. And clinical sign-off in week one, not week eight: we were still adding intake questions in late-night sessions days before AT&amp;T testing began. A prototype that moves this fast needs its reviewers just as early.</p>
+    <p>The clinical weights, then Android from the same exported source. And clinical review in week one, not week eight: on the AT&amp;T launch we were still adding intake questions days before testing began.</p>
   </section>
 
   <footer class="study-built cs-built">
-    <span class="built-stack">Figma · React · TypeScript · Vite · SwiftUI · Playwright · Claude&nbsp;Code</span>
+    <span class="built-stack">Figma · React · TypeScript · SwiftUI · HealthKit · Playwright · Claude&nbsp;Code</span>
     <span class="study-links">
       <a class="site-link" href="https://upstory.co/lifemd">Upstory's LifeMD study&nbsp;→</a>
     </span>

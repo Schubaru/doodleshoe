@@ -1386,6 +1386,21 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
 .tri > figure { margin: 0; }
 .tri img { width: 100%; height: auto; }
 
+/* five states in a row: a sequence, so they read left to right at one size */
+.tri.five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); max-width: 1000px; }
+.tri.five img { box-shadow: 4px 4px 0 var(--ink); }
+
+/* ——— the skills behind the work: a slash name on the rule, then what it changed ——— */
+.kit { margin-top: var(--rule-h); max-width: 44em; }
+.kit div {
+  display: grid; grid-template-columns: 13.5em minmax(0, 1fr); gap: 0 20px;
+  padding: 6px 0 calc(var(--rule-h) / 2); border-top: 2px solid var(--ink);
+}
+.kit dt { font-family: var(--font-mono); font-weight: 700; font-size: 0.92rem; line-height: 1.75; }
+.kit dt span { color: var(--ink-soft); }
+.kit dt a { color: var(--ink); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.kit dd { line-height: 1.6; text-wrap: pretty; }
+
 /* ——— three rules as shared-wall cells, without the course-code numbers ——— */
 .levels.plain b::before { content: none; }
 .levels span { display: block; text-wrap: pretty; }
@@ -1404,6 +1419,8 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
   .ba { grid-template-columns: 1fr; }
   .ba-after { max-width: 260px; }
   .tri { grid-template-columns: 1fr; max-width: 260px; row-gap: calc(var(--rule-h) * 1.5); }
+  .tri.five { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
+  .kit div { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .weights-bar { flex-direction: column; }
