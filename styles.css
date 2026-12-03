@@ -1377,6 +1377,7 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
 .cs p a { color: var(--ink); font-weight: 700; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .cs p a:hover { text-decoration-thickness: 2.5px; }
 .cs-sec .unlock { margin-bottom: calc(var(--rule-h) * 1.5); }
+.cs-sec .flow + p { margin-top: var(--rule-h); }
 
 /* ——— a long Figma row: the volume is the point, so it runs the full figure width ——— */
 .strip { margin: calc(var(--rule-h) * 1.5) 0; max-width: 1000px; }
