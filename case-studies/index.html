@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case studies: Alex Schumacher, Design Engineer</title>
-<meta name="description" content="Alex Schumacher designs products, then builds them. Case studies: Unscary.ai, Wordsword, N00B Portfolios, 368 Dinos, and one very terse Discord bot.">
+<meta name="description" content="Alex Schumacher designs products, then builds them. Case studies: Unscary.ai, LifeMD, Wordsword, N00B Portfolios, and one very terse Discord bot.">
 <meta property="og:title" content="Case studies: Alex Schumacher, Design Engineer">
-<meta property="og:description" content="Alex Schumacher designs products, then builds them. Case studies: Unscary.ai, Wordsword, N00B Portfolios, 368 Dinos, and one very terse Discord bot.">
+<meta property="og:description" content="Alex Schumacher designs products, then builds them. Case studies: Unscary.ai, LifeMD, Wordsword, N00B Portfolios, and one very terse Discord bot.">
 <meta property="og:url" content="https://nooblabs.vercel.app/case-studies">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%2724%202%2034%2034%27%3E%3Cpath%20d=%27M40%206%20Q31%203%2030%2012%20Q34%2010%2038%2011%20M30%2016%20Q40%2010%2052%2016%20Q54%2026%2052%2033%20L30%2033%20Q28%2025%2030%2016%20Z%20M33%2025%20Q41%2026%2049%2025%27%20fill=%27none%27%20stroke=%27%23151b24%27%20stroke-width=%273.2%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E">
@@ -86,6 +86,47 @@
         <span class="built-stack">Figma · React · TypeScript · Supabase · Playwright · Cursor · Claude&nbsp;Code</span>
         <span class="study-links">
           <a class="btn play-btn study-more" href="/case-studies/unscary/">Read the case study →</a>
+        </span>
+      </footer>
+    </div></div>
+  </section>
+
+  <!-- LIFEMD -->
+  <section class="study" id="lifemd" data-progress>
+    <div class="pin"><div class="panel">
+      <header class="study-head">
+        <h2>LifeMD</h2>
+        <p class="study-sub">Apple Health data, turned into a reason to get care.</p>
+      </header>
+      <div class="study-body">
+        <figure class="shot stack-shot">
+          <img class="s1" data-pos="front" src="/assets/lifemd-hs-home.jpg" alt="LifeMD's iPhone app: the Home tab's Health Score card, 81, Good, with the line 'An earlier night would lift Sleep the most', above care tailored to the member" width="644" height="1400">
+          <img class="s2" data-pos="left" src="/assets/lifemd-hs-partial.jpg" alt="A partial Health Score: 72, Fair, 1 of 4 parts, with an Add your weight button" width="644" height="1400">
+          <img class="s3" data-pos="right" src="/assets/lifemd-score.jpg" alt="The full Health Score wheel: weight, sleep, mental and cardio around a score of 81, Good" width="644" height="1400">
+          <div class="reel-ctl" hidden>
+            <button class="reel-btn" type="button" data-shuffle="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button>
+            <button class="reel-btn" type="button" data-shuffle="1" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button>
+          </div>
+        </figure>
+        <div class="beats">
+          <div class="beat">
+            <h3>What it is</h3>
+            <p>A Health Score for LifeMD's patients: sleep and cardio from Apple Health, a short mental check-in, weight from a scale. One honest number, and the weakest part opens the care that would help it.</p>
+          </div>
+          <div class="beat">
+            <h3>Why it works this way</h3>
+            <p>Apple Health already shows people their data. A telehealth company can act on it. So every part ends in a treatment path, colour never grades you, and one part alone is already a score, because most members will never connect all four.</p>
+          </div>
+          <div class="beat">
+            <h3>My role</h3>
+            <p>I conceived it, wrote the model and every incomplete state, and built it in Claude Code, steering with skills I wrote. Around it: the AT&amp;T intake from Figma, iPhone and Android audits, and a native SwiftUI rebuild for TestFlight.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="study-built">
+        <span class="built-stack">React · TypeScript · SwiftUI · HealthKit · Claude&nbsp;Code</span>
+        <span class="study-links">
+          <a class="btn play-btn study-more" href="/case-studies/lifemd/">Read the case study →</a>
         </span>
       </footer>
     </div></div>
@@ -178,47 +219,6 @@
     </div></div>
   </section>
 
-  <!-- LIFEMD -->
-  <section class="study" id="lifemd" data-progress>
-    <div class="pin"><div class="panel">
-      <header class="study-head">
-        <h2>LifeMD</h2>
-        <p class="study-sub">Apple Health data, turned into a reason to get care.</p>
-      </header>
-      <div class="study-body">
-        <figure class="shot stack-shot">
-          <img class="s1" data-pos="front" src="/assets/lifemd-hs-home.jpg" alt="LifeMD's iPhone app: the Home tab's Health Score card, 81, Good, with the line 'An earlier night would lift Sleep the most', above care tailored to the member" width="644" height="1400">
-          <img class="s2" data-pos="left" src="/assets/lifemd-hs-partial.jpg" alt="A partial Health Score: 72, Fair, 1 of 4 parts, with an Add your weight button" width="644" height="1400">
-          <img class="s3" data-pos="right" src="/assets/lifemd-score.jpg" alt="The full Health Score wheel: weight, sleep, mental and cardio around a score of 81, Good" width="644" height="1400">
-          <div class="reel-ctl" hidden>
-            <button class="reel-btn" type="button" data-shuffle="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button>
-            <button class="reel-btn" type="button" data-shuffle="1" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button>
-          </div>
-        </figure>
-        <div class="beats">
-          <div class="beat">
-            <h3>What it is</h3>
-            <p>A Health Score for LifeMD's patients: sleep and cardio from Apple Health, a short mental check-in, weight from a scale. One honest number, and the weakest part opens the care that would help it.</p>
-          </div>
-          <div class="beat">
-            <h3>Why it works this way</h3>
-            <p>Apple Health already shows people their data. A telehealth company can act on it. So every part ends in a treatment path, colour never grades you, and one part alone is already a score, because most members will never connect all four.</p>
-          </div>
-          <div class="beat">
-            <h3>My role</h3>
-            <p>I conceived it, wrote the model and every incomplete state, and built it in Claude Code, steering with skills I wrote. Around it: the AT&amp;T intake from Figma, iPhone and Android audits, and a native SwiftUI rebuild for TestFlight.</p>
-          </div>
-        </div>
-      </div>
-      <footer class="study-built">
-        <span class="built-stack">React · TypeScript · SwiftUI · HealthKit · Claude&nbsp;Code</span>
-        <span class="study-links">
-          <a class="btn play-btn study-more" href="/case-studies/lifemd/">Read the case study →</a>
-        </span>
-      </footer>
-    </div></div>
-  </section>
-
   <!-- N00B PORTFOLIOS -->
   <section class="study" id="noob" data-progress>
     <div class="pin"><div class="panel">
@@ -255,45 +255,6 @@
         <span class="study-links">
           <a class="site-link" href="https://noobportfolios.com/">noobportfolios.com&nbsp;→</a>
         </span>
-      </footer>
-    </div></div>
-  </section>
-
-  <!-- 368 DINOS -->
-  <section class="study" id="dinos" data-progress>
-    <div class="pin"><div class="panel">
-      <header class="study-head">
-        <h2>368 Dinos</h2>
-        <p class="study-sub">Rescue 368 dinosaurs. Or don't, and live with it.</p>
-        <span class="stamp">PLAYABLE</span>
-      </header>
-      <div class="study-body">
-        <figure class="shot tall-shot">
-          <!-- the game playing itself, recorded off the real page — poster first, motion only if it's wanted -->
-          <video class="demo" muted loop playsinline preload="none" width="960" height="1560"
-                 poster="/assets/dinos-shot.png"
-                 aria-label="368 Dinos playing itself: pairs of pixel dinosaurs drop onto a 6 by 6 grid, three of a kind flash and vanish, and the rescued counter climbs">
-            <source src="/assets/dinos-demo.mp4" type="video/mp4">
-          </video>
-        </figure>
-        <div class="beats">
-          <div class="beat">
-            <h3>What it is</h3>
-            <p>A tiny browser puzzle. Match three dinos to rescue them; let the board fill and it's an <strong>EXTINCTION EVENT</strong>. No accounts, no gems, no tutorial: you'll get it in five seconds.</p>
-          </div>
-          <div class="beat">
-            <h3>Why it works this way</h3>
-            <p>A five-second game has no business asking for an install, an account, or a tutorial. One pointer handler tells a 6-pixel drag from a tap, so desktop and mobile play the same game. It also has full keyboard controls and screen-reader announcements. Yes, in a dino game.</p>
-          </div>
-          <div class="beat">
-            <h3>How I built it</h3>
-            <p>Three files. Zero dependencies. No build step. Every dino is hand-inlined SVG. One afternoon, start to finish, and it's playable right here:</p>
-            <a class="btn play-btn" href="/dinos/">Play it →</a>
-          </div>
-        </div>
-      </div>
-      <footer class="study-built">
-        <span class="built-stack">HTML · CSS · vanilla JS · 0 dependencies · Claude&nbsp;Code</span>
       </footer>
     </div></div>
   </section>
