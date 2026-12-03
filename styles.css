@@ -1280,7 +1280,7 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
 .weights-bar span:last-child { border-right: 0; }
 .weights-bar b { display: block; font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .weights-bar .heavy { background: var(--ink); color: var(--paper); }
-.weights figcaption, .unlock figcaption, .ba figcaption, .strip figcaption, .tri figcaption {
+.weights figcaption, .unlock figcaption, .ba figcaption, .strip figcaption, .tri figcaption, .cs-reel-wide figcaption {
   font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5;
   color: var(--ink-soft); margin-top: 12px;
 }
@@ -1294,7 +1294,7 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
   margin-top: calc(var(--rule-h) * 1.5);
   max-width: 1000px;
 }
-.ba figcaption b, .strip figcaption b, .tri figcaption b {
+.ba figcaption b, .strip figcaption b, .tri figcaption b, .cs-reel-wide figcaption b {
   display: inline-block; margin-right: 8px;
   color: var(--ink); text-transform: uppercase; letter-spacing: 0.09em;
 }
@@ -1372,6 +1372,7 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
 /* the demo closes the page: one phone-sized reel, taped like every other screen on the site */
 .cs-reel { max-width: 340px; margin-top: var(--rule-h); }
 .cs-reel video { box-shadow: 6px 6px 0 var(--ink); }
+.cs-reel-wide { max-width: 800px; margin-top: calc(var(--rule-h) * 1.5); }
 .cs-built { margin-top: calc(var(--rule-h) * 3); max-width: 1000px; }
 .cs code { font-family: var(--font-mono); font-size: 0.92em; }
 .cs p a { color: var(--ink); font-weight: 700; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }

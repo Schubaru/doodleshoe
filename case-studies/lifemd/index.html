@@ -168,6 +168,20 @@
     <p>When the AT&amp;T flow reached LifeMD's leadership, nobody commented on the design. Their CEO asked how we had known about all the edge cases. Working software doesn't let you skip the third screen.</p>
   </section>
 
+  <section class="cs-sec" aria-labelledby="board">
+    <h2 id="board">A shared board for design and engineering</h2>
+    <p>Building with AI broke the old review loop. A Figma file can be commented on; a branch of working code can't, so feedback scattered across calls, screenshots and Slack. I designed and built <a href="/#don-star">/don-star</a> to fix that: a design canvas inside the repo where every frame is the live, coded screen, and every comment is something Claude can read and act on.</p>
+    <p>Once LifeMD's team was on it, I handed its upkeep to Rick, so one person at the agency was accountable for changing a tool a client relied on. It became how the whole project moved. LifeMD's clinical lead left a night's worth of comments on it, and by morning the board had turned each one into a pull request with before-and-after shots for review. I kept extending it with @-mentions, read state, links to a single frame and feature flags, and developers inspected the same frames in a dev mode. Designers, engineers and LifeMD reviewed one thing instead of three.</p>
+    <figure class="shot cs-reel cs-reel-wide">
+      <video class="demo" muted loop playsinline preload="none" width="800" height="500"
+             poster="/assets/lifemd-don-star-poster.jpg"
+             aria-label="The don-star board for LifeMD: rows of live, coded screens with stacks of review comments, a switch from the Website page to Account and App, a zoom into the Health Score's incomplete states, four of those states stepped through live, the same screen in the web view, and a comment drafted on the setup screen's button">
+        <source src="/assets/lifemd-don-star.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>don-star</b> The LifeMD board. Every frame is the running app, not a picture of it.</figcaption>
+    </figure>
+  </section>
+
   <section class="cs-sec" aria-labelledby="phones">
     <h2 id="phones">Web, iPhone and Android from one source</h2>
     <p>The prototype didn't look like any phone in particular. I built <a href="/#deviceroy">/deviceroy</a> and ran it on the 18 core screens, once against iOS&nbsp;27 and once against Android&nbsp;17. Every finding came with a before-and-after prototype. Rick accepted nearly all of them, and the prototype gained a switch: one URL, three looks.</p>
@@ -198,6 +212,7 @@
     <h2 id="kit">The skills behind the work</h2>
     <p>Most of the direction lived in skills I wrote, so it held from one session to the next.</p>
     <dl class="kit">
+      <div><dt><a href="/#don-star"><span>/</span>don-star</a></dt><dd>The shared canvas: live coded frames, comments Claude acts on, one review loop for designers, developers and the client.</dd></div>
       <div><dt><span>/</span>lifemd-design</dt><dd>LifeMD's design brief and intake documents, turned into rules every screen passes through.</dd></div>
       <div><dt><span>/</span>norm-dog</dt><dd>Walks a flow as the patient would, Don Norman style. Ran on the intakes, AT&amp;T sign-up and insurance.</dd></div>
       <div><dt><span>/</span>figma-flow-to-code</dt><dd>Reads the arrows between Figma frames before it builds a single screen.</dd></div>
