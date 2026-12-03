@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeMD case study: Alex Schumacher, Design Engineer</title>
+<meta name="description" content="How Alex Schumacher stopped handing LifeMD Figma files and started handing them working software: the AT&amp;T co-branded launch designed in code, a prototype that knows which phone it's on, and a native iOS app built from the same source.">
+<meta property="og:title" content="LifeMD: a case study">
+<meta property="og:description" content="Five years of designing LifeMD in Figma, then eight weeks with no Figma at all. Designed in code with Claude Code, then rebuilt as a native iPhone app.">
+<meta property="og:url" content="https://nooblabs.vercel.app/case-studies/lifemd/">
+<meta property="og:image" content="https://nooblabs.vercel.app/assets/lifemd-home.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%2724%202%2034%2034%27%3E%3Cpath%20d=%27M40%206%20Q31%203%2030%2012%20Q34%2010%2038%2011%20M30%2016%20Q40%2010%2052%2016%20Q54%2026%2052%2033%20L30%2033%20Q28%2025%2030%2016%20Z%20M33%2025%20Q41%2026%2049%2025%27%20fill=%27none%27%20stroke=%27%23151b24%27%20stroke-width=%273.2%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="unruled">
+<a class="skip" href="#study">Skip to the case study</a>
+
+<header class="topnav">
+  <a class="wordmark" href="/"><svg class="knight doodle draw" viewBox="4 1 72 88" aria-hidden="true">
+      <path pathLength="1" d="M40 6 Q31 3 30 12 Q34 10 38 11"/>
+      <path pathLength="1" d="M30 16 Q40 10 52 16 Q54 26 52 33 L30 33 Q28 25 30 16 Z"/>
+      <path pathLength="1" d="M33 25 Q41 26 49 25"/>
+      <path pathLength="1" d="M32 35 Q28 50 30 62 Q41 66 52 62 Q54 50 50 35"/>
+      <path pathLength="1" d="M31 50 Q41 52 51 50"/>
+      <path pathLength="1" d="M36 64 Q35 74 34 80 M47 64 Q48 74 49 80"/>
+      <path pathLength="1" d="M34 80 Q28 86 38 85 M49 80 Q55 86 45 85"/>
+      <path pathLength="1" d="M30 40 Q22 42 19 48"/>
+      <path pathLength="1" d="M8 44 Q16 40 24 44 Q25 55 16 62 Q7 55 8 44 Z"/>
+      <path pathLength="1" d="M52 38 Q60 34 63 27"/>
+      <path pathLength="1" d="M63 27 Q66 17 69 8 M60 16 Q66 14 72 13"/>
+    </svg><span>N00B&nbsp;Labs&trade;</span></a>
+  <button class="menu-btn" type="button" popovertarget="site-menu" aria-label="Menu"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 6.6 Q11 5.2 21 6.3"/><path pathLength="1" d="M3.4 12.2 Q12 11.4 20.6 12.4"/><path pathLength="1" d="M3 17.6 Q10 18.4 21 17.3"/></svg></button>
+  <nav id="site-menu" aria-label="Site" popover>
+    <button class="menu-close" type="button" popovertarget="site-menu" popovertargetaction="hide" aria-label="Close menu"><svg class="doodle" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 5.4 Q12 12.3 19 18.6"/><path pathLength="1" d="M18.6 5 Q12.4 11.4 5.2 19"/></svg></button>
+    <a href="/#skills">Skills</a>
+    <a href="/case-studies/" aria-current="page">Case studies</a>
+    <a href="/games/">Games</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+
+<main class="cs" id="study">
+
+  <header class="cs-head">
+    <a class="cs-back" href="/case-studies/#lifemd">← All case studies</a>
+    <h1>LifeMD</h1>
+    <p class="lede">Five years of Figma files. Then eight weeks with no&nbsp;Figma.</p>
+    <dl class="cs-facts">
+      <div><dt>Role</dt><dd>Product designer at Upstory. I designed in code, then rebuilt it native.</dd></div>
+      <div><dt>Team</dt><dd>Rick Russie (Upstory's president), two Upstory designers, LifeMD's product, clinical and engineering teams</dd></div>
+      <div><dt>When</dt><dd>July–November 2026. On LifeMD since 2021.</dd></div>
+      <div><dt>Ships as</dt><dd>A working prototype LifeMD's developers build from, and a native iPhone app on TestFlight</dd></div>
+    </dl>
+  </header>
+
+  <figure class="cs-phones">
+    <img src="/assets/lifemd-home.jpg" alt="The native iPhone app's Home tab: 'Hey, Andrea. Everything's on track', an upcoming video visit with Join and Add to calendar, a shipment progress bar and a refill button, over a Liquid Glass tab bar" width="644" height="1400">
+    <img src="/assets/lifemd-score.jpg" alt="The Health Score: a four-part wheel for weight, sleep, mental and cardio around a score of 81, Good, with each part listed below it" width="644" height="1400">
+    <img src="/assets/lifemd-call.jpg" alt="A video visit in progress: the provider full screen, the patient in a small picture-in-picture, and mute, camera, more and end-call controls on a glass bar" width="644" height="1400">
+  </figure>
+
+  <section class="cs-sec" aria-labelledby="before">
+    <h2 id="before">Five years of handing off pictures</h2>
+    <p>I joined Upstory in 2021 and have worked on LifeMD ever since. In that time I've designed their patient portal, the provider platform, weight-management onboarding, insurance, partner sign-up flows and the design system they all share. All of it in Figma, and all of it handed to LifeMD's developers as frames and tickets, to be built again in code.</p>
+    <p>That handoff is where designs go soft. The edge case that only shows up on the third screen, the spacing nobody measured, the error state that never got drawn. The developers made those calls, and the product and the file slowly drifted apart.</p>
+  </section>
+
+  <section class="cs-sec cs-wide" aria-labelledby="map">
+    <h2 id="map">How the decisions stacked up</h2>
+    <p>In July, LifeMD signed a co-branded deal with AT&amp;T: AT&amp;T customers would get LifeMD through their phone plan, with its own sign-up, intake and member portal. We had about eight weeks. Six problems, in the order we hit them:</p>
+    <ol class="flow">
+      <li class="flow-step">
+        <p class="flow-q">Eight weeks for a co-branded launch</p>
+        <p class="flow-cut"><s>Design it in Figma, then hand it off</s><span>Two copies of every screen, and the second one drifts.</span></p>
+        <p class="flow-kept">Design in the code. Figma frames become source material.</p>
+      </li>
+      <li class="flow-step">
+        <p class="flow-q">Feedback lived on screenshots</p>
+        <p class="flow-cut"><s>Comments on static frames</s><span>Nobody can test a flow by commenting on a picture of it.</span></p>
+        <p class="flow-kept">A review board of live pages, with comments and feature flags</p>
+      </li>
+      <li class="flow-step">
+        <p class="flow-q">Every condition had its own intake</p>
+        <p class="flow-cut"><s>A separate form per condition, plus a chat version</s><span>Two ways in, two sets of answers, no way to switch.</span></p>
+        <p class="flow-kept">One walk. The chat picks up where the form stopped.</p>
+      </li>
+      <li class="flow-step">
+        <p class="flow-q">The app buried account and insurance</p>
+        <p class="flow-cut"><s>Polish the existing navigation</s><span>The structure was the problem, not the styling.</span></p>
+        <p class="flow-kept">Get a prescription, book a visit, treatments: one flow, three doors</p>
+      </li>
+      <li class="flow-step">
+        <p class="flow-q">The prototype looked like neither phone</p>
+        <p class="flow-cut"><s>One web look for every device</s><span>It felt native to nobody.</span></p>
+        <p class="flow-kept">An audit of 18 screens against iOS and Android, and one switch between them</p>
+      </li>
+      <li class="flow-step">
+        <p class="flow-q">A web prototype isn't an app</p>
+        <p class="flow-cut"><s>Wrap the web app in a native shell</s><span>It would carry web habits onto the phone.</span></p>
+        <p class="flow-kept">Native SwiftUI, built from the prototype's own source</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="code">
+    <h2 id="code">From frames to working software</h2>
+    <p>I took the AT&amp;T medical intake first, built straight in Claude Code on my own branch, restyled from LifeMD's live questions. Then Rick handed me the restructure of the existing app, because I knew better than anyone what was already in it.</p>
+    <p>The Figma source looked like the strip below: one row of frames per condition, a dozen deep, each question drawn by hand. In code those rows became data. Rick owned the branching; I built the walk, loaded LifeMD's clinical documentation into the repo, and merged the form and chat versions so one could hand off to the other mid-intake. The clinical hard stops live in tests that fail if one moves.</p>
+    <figure class="strip">
+      <img src="/assets/lifemd-figma-intake.jpg" alt="Before: a long row of Figma phone frames for one urgent-care intake, one question per frame: when did symptoms start, condition details in four states, past treatments, other symptoms, medical workup, check your answers" width="2890" height="470" loading="lazy">
+      <figcaption><b>Before</b> Figma. One condition's intake, frame by frame. LifeMD had dozens of these.</figcaption>
+    </figure>
+    <p>The tell that it worked came in August, when the AT&amp;T flow was presented to LifeMD's leadership. Nobody commented on the design. Their CEO asked how we'd known about all those edge cases. Working software won't let you skip the third screen, so we'd hit every one of them before anyone else could.</p>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="loop">
+    <h2 id="loop">How I worked</h2>
+    <p>About 300 Claude Code sessions, July to November, and nearly every one ran the same loop. A screenshot and a design command in, Claude's questions back, my answers as a numbered list, then the build checked in a real browser before anything got pushed.</p>
+    <figure class="unlock">
+      <ol class="unlock-path">
+        <li>Screenshot + <code>/impeccable</code></li>
+        <li>Claude asks, I answer</li>
+        <li>Build, check in the browser</li>
+        <li>Log the decision</li>
+        <li>Push the branch, record a Loom</li>
+        <li>Rick reviews, merges</li>
+      </ol>
+      <figcaption>One loop, about 300 times. The step most teams skip is the fourth.</figcaption>
+    </figure>
+    <p>The fourth step is the one that mattered. Every call went into a numbered decision log in the repo: what we chose, who chose it, and what it replaced. By November it held 554 decisions, and about 200 of them name me. When a new Claude session picked up the work, it read the log first, so last month's reasoning showed up in this month's code instead of being argued again.</p>
+    <p>I also wrote the skills the loop runs on. A LifeMD design skill built from their brand brief, a Don Norman audit that walks a flow as the patient would, and a platform audit that grades every screen against iOS and Android.</p>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="phones">
+    <h2 id="phones">Two phones, one prototype</h2>
+    <p>By September the prototype was a full app in the browser: home, care, shop, treatments, messages, a Health Score from Apple Health, video visits with a place in line. And it looked like no phone in particular.</p>
+    <p>So I ran my platform audit, <a href="/#deviceroy">/deviceroy</a>, on the 18 core screens, once for iPhone and once for Android. Each finding came with a before-and-after prototype instead of a paragraph. Rick took nearly all of them. The prototype grew a switch: one URL, three looks.</p>
+    <figure class="cs-phones tri">
+      <figure>
+        <img src="/assets/lifemd-acct-iphone.jpg" alt="The Account screen in the prototype's iPhone look: a round back button, a centred 'My Account' title, and Title Case rows" width="644" height="1400" loading="lazy">
+        <figcaption><b>Web, iPhone look</b> Centred title, Title Case.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/lifemd-acct-android.jpg" alt="The same Account screen in the prototype's Android look: a plain back arrow, a left-aligned 'My account' title, and sentence-case rows" width="644" height="1400" loading="lazy">
+        <figcaption><b>Web, Android look</b> Arrow, left title, sentence case.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/lifemd-acct-native.jpg" alt="The Account screen in the native SwiftUI app: the same rows and layout as the iPhone look, with a glass tab bar along the bottom" width="644" height="1400" loading="lazy">
+        <figcaption><b>Native SwiftUI</b> The iPhone look, for real.</figcaption>
+      </figure>
+    </figure>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="native">
+    <h2 id="native">Then a real iPhone app</h2>
+    <p>LifeMD's app was cross-platform, and they wanted to go native, iOS first. In October Rick asked whether I could get the redesign onto his phone. I chose a full SwiftUI rebuild over wrapping the web app, planned it with Claude, and ran it as six phases in parallel sessions. It took about a week.</p>
+    <p>The risk with a second codebase is the same one Figma had: two copies that drift. So the iOS app got three rules before it got a screen.</p>
+    <ol class="levels plain">
+      <li><b>Nothing typed twice</b><span>Every colour, size, question and line of copy is exported from the web prototype. A hex code in Swift fails the tests.</span></li>
+      <li><b>Logic ported, then pinned</b><span>The intake's order, its stops and the Health Score replay against the web's answers, plus 600 random walks.</span></li>
+      <li><b>Same screens, side by side</b><span>160 screens shot on web and in the simulator, read in pairs by six reviewer agents.</span></li>
+    </ol>
+    <p>It went to LifeMD on TestFlight at the end of October. Rick handed it to their new head of UX as the source of truth for the native app their developers are now building.</p>
+  </section>
+
+  <section class="cs-sec" aria-labelledby="next">
+    <h2 id="next">What I'd push next</h2>
+    <p>Android, from the same exported source, so a third copy can't drift either. And clinical sign-off in week one, not week eight: we were still adding intake questions in late-night sessions days before AT&amp;T testing began. A prototype that moves this fast needs its reviewers just as early.</p>
+  </section>
+
+  <footer class="study-built cs-built">
+    <span class="built-stack">Figma · React · TypeScript · Vite · SwiftUI · Playwright · Claude&nbsp;Code</span>
+    <span class="study-links">
+      <a class="site-link" href="https://upstory.co/lifemd">Upstory's LifeMD study&nbsp;→</a>
+    </span>
+  </footer>
+
+</main>
+
+<footer class="colophon">
+  <p>Hand-drawn SVG · vanilla HTML/CSS/JS · no framework · no build step. The paper is one CSS gradient. The knight is on loan from Wordsword. Site built in Claude&nbsp;Code.</p>
+  <p>© 2026 Alex Schumacher</p>
+</footer>
+
+<script src="/main.js" defer></script>
+</body>
+</html>
