@@ -245,7 +245,7 @@ h1 {
 }
 
 /* ————— the lab: what comes out and what goes in, after the proof and above the one ask ————— */
-/* set on the panels' left edge like .work-head; two sheets side by side, every item links
+/* set on the panels' left edge like .work-head; skills across the top, work and games side by side under it, every item links
    to the thing itself (a case study, or a skill card above) */
 .lab {
   padding: calc(var(--rule-h) * 2) clamp(20px, 6vw, 80px) var(--rule-h) calc(var(--margin-x) + clamp(16px, 4vw, 72px));
@@ -253,7 +253,7 @@ h1 {
 }
 .lab-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);   /* nine skills want the wider sheet */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: calc(var(--rule-h) * 1.5) clamp(28px, 4vw, 48px);
   max-width: 980px;
 }
@@ -276,6 +276,7 @@ h1 {
 }
 .lab-list { list-style: none; font-weight: 700; font-size: 1.2rem; }
 .lab-list li { padding-bottom: var(--rule-h); }
+.lab-wide { grid-column: 1 / -1; }   /* the skills run the full width; work and games pair up under them */
 .lab-skills { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .lab a:not(.btn), .about a:not(.btn) {
   color: var(--ink);
