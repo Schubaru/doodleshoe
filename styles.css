@@ -1267,6 +1267,42 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
 .flow-kept::before { color: var(--ink); left: -42px; }
 .cs p.flow-q, .cs p.flow-cut, .cs p.flow-kept { margin: 0; max-width: none; }
 
+/* ——— the decision ledger: what Claude suggested against what I decided, in the order it happened ———
+   The month gutter runs down the left so the rows read as one timeline; each month's rows share a cell. */
+.calls {
+  width: 100%; max-width: 1000px;
+  margin-top: calc(var(--rule-h) * 1.5);
+  border-collapse: collapse;
+  text-align: left;
+}
+.calls th, .calls td { vertical-align: top; padding: 12px 24px 16px 0; }
+.calls thead th {
+  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; line-height: 1.5;
+  color: var(--ink-soft); padding-bottom: 8px;
+}
+.calls thead th:first-child { width: 11em; }
+.calls thead th:nth-child(2) { width: 38%; }
+.calls tbody { border-top: 2.5px solid var(--ink); }
+.calls tbody tr + tr td { border-top: 1.5px dashed var(--ink-soft); }
+.calls tbody th { font-weight: 700; line-height: 1.35; }
+.calls tbody th span {
+  display: block;
+  font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5;
+  color: var(--ink-soft); margin-bottom: 4px;
+}
+.calls td { line-height: 1.5; text-wrap: pretty; }
+.calls s {
+  color: var(--ink-soft);
+  text-decoration-thickness: 2px; text-decoration-color: var(--ink);
+}
+.calls td b {
+  display: block; font-size: 1.1rem; line-height: 1.35;
+  margin-bottom: 6px;
+}
+.calls td:last-child { color: var(--ink-soft); font-size: 0.95rem; padding-right: 0; }
+.calls td:last-child b { color: var(--ink); }
+.cs-sec .calls + p { margin-top: var(--rule-h); }
+
 /* ——— the score weighting: one bar, widths are the weights ——— */
 .weights { margin: calc(var(--rule-h) * 1.5) 0; max-width: 720px; }
 .weights-bar { display: flex; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
@@ -1416,6 +1452,18 @@ html:not(.enhanced) #wordsword .study-built { margin-top: calc(var(--rule-h) * 3
   .cs p.flow-cut, .cs p.flow-kept { margin-left: 34px; }
   .flow-cut::before, .flow-kept::before { left: -34px; width: 26px; rotate: 90deg; top: 10px; translate: 0 0; }
   .flow-kept::before { top: 18px; }
+  .calls, .calls tbody, .calls tr, .calls th, .calls td { display: block; }
+  .calls thead { display: none; }
+  .calls th, .calls td { padding: 0; }
+  .calls tbody { padding: 12px 0 var(--rule-h); }
+  .calls tbody th { font-size: 1.1rem; margin-bottom: 12px; }
+  .calls tr + tr { margin-top: var(--rule-h); padding-top: 12px; border-top: 1.5px dashed var(--ink-soft); }
+  .calls tbody tr + tr td { border-top: 0; }
+  .calls td::before {
+    content: attr(data-label); display: block;
+    font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.5; color: var(--ink-soft);
+  }
+  .calls td + td { margin-top: 10px; }
   .levels { grid-template-columns: 1fr; }
   .levels li { margin-left: 0; margin-top: -2.5px; }
   .levels li:first-child { margin-top: 0; }

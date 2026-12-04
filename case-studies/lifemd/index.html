@@ -121,40 +121,50 @@
 
   <section class="cs-sec cs-wide" aria-labelledby="steer">
     <h2 id="steer">Where I overrode the AI</h2>
-    <p>Claude wrote most of the code. The decisions were mine, and much of the job was recognising when a sensible default was the wrong call. Six moments from the sessions:</p>
-    <ol class="flow">
-      <li class="flow-step">
-        <p class="flow-q">September: the partial score</p>
-        <p class="flow-cut"><s>Show no overall until all four parts are in</s><span>Claude's recommendation. Most members would never see a score.</span></p>
-        <p class="flow-kept">One part is a score, and it recounts as parts land</p>
-      </li>
-      <li class="flow-step">
-        <p class="flow-q">September: the score's panels</p>
-        <p class="flow-cut"><s>A disclaimer under every panel, plus a toggle row</s><span>The page already says it once, where the scoring is explained.</span></p>
-        <p class="flow-kept">Say it once, in “How it's scored”, and cut the rest</p>
-      </li>
-      <li class="flow-step">
-        <p class="flow-q">July: the AT&amp;T sign-up</p>
-        <p class="flow-cut"><s>Exit through an old screen that already existed</s><span>Another team's deprecated design. Nobody had approved it.</span></p>
-        <p class="flow-kept">One exit, and a list of which screens are live</p>
-      </li>
-      <li class="flow-step">
-        <p class="flow-q">September: the platform audits</p>
-        <p class="flow-cut"><s>Fix things while auditing them</s><span>An audit that edits can't be trusted as an audit.</span></p>
-        <p class="flow-kept">Read-only, and the same report every run</p>
-      </li>
-      <li class="flow-step">
-        <p class="flow-q">October: the iPhone port</p>
-        <p class="flow-cut"><s>Improve the design on the way to native</s><span>A port that redesigns can't be checked against anything.</span></p>
-        <p class="flow-kept">Recreate it exactly, then prove it with side-by-side shots</p>
-      </li>
-      <li class="flow-step">
-        <p class="flow-q">October: the branch</p>
-        <p class="flow-cut"><s>Push the iOS fixes straight to main</s><span>Main was the web app other people were shipping from.</span></p>
-        <p class="flow-kept">Main is read-only for iOS work, written into its rules</p>
-      </li>
-    </ol>
-    <p>One rule ran under all of it: at every fork, Claude put the options to me as a choice, and the answer went into a numbered decision log in the repo. By November the log held 554 decisions, about 200 of them mine, and every new session read it before touching code.</p>
+    <p>Claude wrote most of the code; the calls were mine. Here are six times its sensible default was the wrong one, in the order they happened. The suggestions changed as the project moved from launch to score to iPhone. My reason for overriding them stayed the same: what we shipped had to be true for the member and checkable by everyone else.</p>
+    <table class="calls">
+      <caption class="sr-only">Six decisions, July to October: what Claude suggested, what I decided, and why</caption>
+      <thead>
+        <tr><th scope="col"><span class="sr-only">When</span></th><th scope="col">Claude suggested</th><th scope="col">I decided</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span>July</span>The AT&amp;T sign-up</th>
+          <td data-label="Claude suggested"><s>Exit through an old screen that already existed</s></td>
+          <td data-label="I decided"><b>One exit, and a list of which screens are live</b>That screen was another team's deprecated design, and nobody had approved it.</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th scope="rowgroup" rowspan="2"><span>September</span>The Health Score</th>
+          <td data-label="Claude suggested"><s>Show no overall until all four parts are in</s></td>
+          <td data-label="I decided"><b>One part is already a score, and it recounts as the others land</b>Wait for all four and most members would never see a score.</td>
+        </tr>
+        <tr>
+          <td data-label="Claude suggested"><s>A disclaimer under every panel, plus a toggle row</s></td>
+          <td data-label="I decided"><b>Say it once, in “How it's scored”, and cut the rest</b>The page already explains the scoring in one place.</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th scope="row"><span>September</span>The platform audits</th>
+          <td data-label="Claude suggested"><s>Fix things while auditing them</s></td>
+          <td data-label="I decided"><b>Read-only, with the same report every run</b>An audit that edits can't be trusted as an audit.</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th scope="rowgroup" rowspan="2"><span>October</span>The iPhone app</th>
+          <td data-label="Claude suggested"><s>Improve the design on the way to native</s></td>
+          <td data-label="I decided"><b>Recreate it exactly, then prove it with side-by-side shots</b>A port that redesigns has nothing to be checked against.</td>
+        </tr>
+        <tr>
+          <td data-label="Claude suggested"><s>Push the iOS fixes straight to main</s></td>
+          <td data-label="I decided"><b>Main stays read-only for iOS work, written into the repo's rules</b>Other people were shipping the web app from main.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>One habit ran under all six: at every fork, Claude put the options to me as a choice, and the answer went into a numbered decision log in the repo. By November the log held 554 decisions, about 200 of them mine, and every new session read it before touching code.</p>
   </section>
 
   <section class="cs-sec" aria-labelledby="code">
